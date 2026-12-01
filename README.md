@@ -20,6 +20,21 @@ Unlike datacenter-proxy scrapers, UpRock runs on a distributed network of real m
 
 You can also just ask in plain language — "scrape this URL", "search the web for X", "is my site up worldwide?", "find a video that shows X" — and Claude will use the UpRock tools directly.
 
+## For Solana agents
+
+Agents that trade, price tokens or run prediction markets need to see what happens off-chain as it happens: a listing, an exploit, an election result. UpRock gives them the live web. `web_research` searches several engines at once from the countries you pick, and `crawl_fetch` reads the pages it finds in a real browser and returns markdown.
+
+Try it:
+
+```
+Search the web for this week's Solana news, then crawl the best source
+and list the headlines with their dates.
+```
+
+On 29 Nov 2026 the search returned solana.com/news, and the crawl read it from a device in the US: Breakpoint 2026 coverage dated 18 to 23 Nov.
+
+The network behind it is a DePIN network on Solana. People in more than 60 countries share spare capacity on their phones and computers and earn UPT, an SPL token on Solana (mint `UPTx1d24aBWuRgwxVnFmX4gNraj3QGFzL3QqBgxtWQG`), for the work their devices do. You can pay with UPT too: swap it for credits in your uprock.ai account and every tool costs 20% less than by card. See [Buy UPT](https://uprock.ai/buy-upt).
+
 ## Setup
 
 1. **Install** (from a marketplace that lists this plugin):
@@ -72,6 +87,7 @@ The slash commands above are thin orchestration layers over these tools.
 
 - Website & signup: https://uprock.ai
 - API keys: https://uprock.ai/app/api-keys
+- Buy UPT: https://uprock.ai/buy-upt
 - n8n community node: https://github.com/uprockcom/n8n-nodes-uprock
 - Support: developer@uprock.com
 
