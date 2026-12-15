@@ -9,7 +9,16 @@
   "homepage": "https://uprock.ai",
   "repository": "https://github.com/uprockcom/uprock-claude-plugin",
   "license": "MIT",
-  "keywords": ["web-scraping", "crawler", "web-search", "markdown", "research", "uptime", "mcp", "video"],
+  "keywords": [
+    "web-scraping",
+    "crawler",
+    "web-search",
+    "markdown",
+    "research",
+    "uptime",
+    "mcp",
+    "video"
+  ],
   "logo": "./assets/logo.png",
   "mcpServers": "./.cursor-plugin/mcp.json",
   "variables": {
@@ -17,9 +26,13 @@
     "properties": {
       "UPROCK_API_KEY": {
         "type": "string",
-        "description": "Your UpRock API key. Create one at https://uprock.ai/app/api-keys."
+        "title": "UpRock API key",
+        "description": "Your UpRock API key. Create one at https://uprock.ai/app/api-keys.",
+        "writeOnly": true
       }
     },
-    "required": ["UPROCK_API_KEY"]
+    "required": [
+      "UPROCK_API_KEY"
+    ]
   }
 }

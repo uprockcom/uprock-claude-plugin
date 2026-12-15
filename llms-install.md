@@ -28,17 +28,19 @@ Add this entry under `mcpServers` in the MCP settings file (for Cline: `cline_mc
 - `timeout` is in seconds. A fresh page fetch can take 10 to 40 seconds or more; the default 60 can cut it off.
 - Keep any other servers already in the file.
 
-From a terminal, the Cline CLI does the same in one command:
+For the Cline CLI (`npm install -g cline`), which keeps its own settings in `~/.cline/data/settings/cline_mcp_settings.json`, with the key exported as `UPROCK_API_KEY`:
 
 ```bash
-cline mcp add uprock https://mcp.uprock.ai/mcp --transport streamableHttp --header "Authorization: Bearer YOUR_API_KEY" --yes
+cline mcp add uprock https://mcp.uprock.ai/mcp --transport streamableHttp --header "Authorization: Bearer $UPROCK_API_KEY" --yes
 ```
+
+The double quotes let your shell put the key in, so it isn't typed into your history. `cline mcp add` writes no `timeout`, so open that file and add `"timeout": 120` to the `uprock` entry.
 
 ## 3. Check it works
 
 The `uprock` server should list these tools: `crawl_fetch`, `resource_fetch`, `web_research`, `verify` (and its older name `sweep`), `video_search`, `video_moment`.
 
-Then run one call:
+Then run one call (it uses one credit):
 
 ```text
 Use the uprock crawl_fetch tool to load https://example.com from Germany and tell me the page title.
