@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "uprock": {
+      "url": "https://mcp.uprock.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${UPROCK_API_KEY}"
+      }
+    }
+  }
+}
