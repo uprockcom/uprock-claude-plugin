@@ -10,6 +10,7 @@
     "url": "https://uprock.ai"
   },
   "homepage": "https://uprock.ai",
+  "privacyPolicyUrl": "https://uprock.ai/privacy-policy",
   "repository": "https://github.com/uprockcom/uprock-claude-plugin",
   "license": "MIT",
   "keywords": [
