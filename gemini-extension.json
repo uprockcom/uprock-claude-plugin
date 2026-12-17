@@ -1,0 +1,23 @@
+{
+  "name": "uprock",
+  "version": "1.3.0",
+  "description": "Fetch pages, search the web, verify sites, and search video from real devices in real locations.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "uprock": {
+      "url": "https://mcp.uprock.ai/mcp",
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer ${UPROCK_API_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "UpRock API key",
+      "description": "Your UpRock API key. Create one at https://uprock.ai/app/api-keys.",
+      "envVar": "UPROCK_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

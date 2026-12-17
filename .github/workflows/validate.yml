@@ -14,18 +14,38 @@ jobs:
           python3 - <<'PY'
           import json, sys, os, glob, re
           errs = []
-          for f in [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json", ".grok-plugin/plugin.json", ".grok-plugin/mcp.json"]:
+          for f in [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json", ".grok-plugin/plugin.json", ".grok-plugin/mcp.json", ".cursor-plugin/plugin.json", ".cursor-plugin/mcp.json", "gemini-extension.json"]:
               if not os.path.exists(f):
                   errs.append(f"missing {f}"); continue
               try:
                   json.load(open(f))
               except Exception as e:
                   errs.append(f"invalid JSON {f}: {e}")
-          if os.path.exists(".claude-plugin/plugin.json") and os.path.exists(".grok-plugin/plugin.json"):
-              c, g = json.load(open(".claude-plugin/plugin.json")), json.load(open(".grok-plugin/plugin.json"))
-              for k in ("name", "version"):
-                  if c.get(k) != g.get(k):
-                      errs.append(f"'{k}' differs between .claude-plugin and .grok-plugin plugin.json")
+          def load(f):
+              try:
+                  return json.load(open(f))
+              except Exception:
+                  return None  # missing or invalid files are already reported above
+          others = [".grok-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json"]
+          c = load(".claude-plugin/plugin.json")
+          if c is not None:
+              for o in others:
+                  g = load(o)
+                  if g is None:
+                      continue
+                  for k in ("name", "version"):
+                      if c.get(k) != g.get(k):
+                          errs.append(f"'{k}' differs between .claude-plugin/plugin.json and {o}")
+          cp = load(".cursor-plugin/plugin.json")
+          if cp is not None and os.path.exists(".cursor-plugin/mcp.json"):
+              declared = set((cp.get("variables") or {}).get("properties", {}))
+              # ${VAR} and ${VAR:-default}; CURSOR_PLUGIN_ROOT is built in
+              used = set(re.findall(r"\$\{([A-Za-z0-9_]+)(?::-[^}]*)?\}", open(".cursor-plugin/mcp.json").read())) - {"CURSOR_PLUGIN_ROOT"}
+              if used - declared:
+                  errs.append(f".cursor-plugin: variables used in mcp.json but not declared: {sorted(used - declared)}")
+              logo = cp.get("logo")
+              if logo and not logo.startswith(("http://", "https://")) and not os.path.exists(logo):
+                  errs.append(f".cursor-plugin: logo not found: {logo}")
           if os.path.exists(".claude-plugin/plugin.json"):
               p = json.load(open(".claude-plugin/plugin.json"))
               for k in ("name", "version", "description"):
