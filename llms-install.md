@@ -38,7 +38,7 @@ The double quotes let your shell put the key in, so it isn't typed into your his
 
 ## 3. Check it works
 
-The `uprock` server should list these tools: `crawl_fetch`, `resource_fetch`, `web_research`, `verify` (and its older name `sweep`), `video_search`, `video_moment`.
+The `uprock` server should list these tools: `crawl_fetch`, `resource_fetch`, `web_research`, `verify` (and its older name `sweep`), `video_search`, `video_read`, `video_summary`.
 
 Then run one call (it uses one credit):
 

@@ -16,7 +16,7 @@ Help the user get connected to UpRock and verify the plugin works.
    - The key is sent to the bundled `uprock` MCP server in an `Authorization: Bearer` header automatically — the user never pastes it into a file.
    - **In Grok Build** there is no plugin configuration screen. The key comes from the `UPROCK_API_KEY` environment variable. If the tools are missing or calls fail with an auth error, tell the user to create a key as above, run `export UPROCK_API_KEY=<their key>` in the shell they start Grok from, then restart `grok`.
 
-2. **Verify connectivity.** Once a key is set, confirm the `uprock` MCP tools are available (`crawl_fetch`, `web_research`, `verify`, `resource_fetch`, `video_search`, `video_moment`). If they are not, the key is missing/invalid or the plugin needs re-enabling — guide the user back to step 1.
+2. **Verify connectivity.** Once a key is set, confirm the `uprock` MCP tools are available (`crawl_fetch`, `web_research`, `verify`, `resource_fetch`, `video_search`, `video_read`, `video_summary`). If they are not, the key is missing/invalid or the plugin needs re-enabling — guide the user back to step 1.
 
 3. **Smoke test.** Run a tiny end-to-end check and report the result:
    - `crawl_fetch` on `https://example.com` (default method, `retries: 0`) → expect `status: success`, the title `Example Domain` and a `crawl://` markdown/html resource.
