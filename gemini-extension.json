@@ -1,6 +1,6 @@
 {
   "name": "uprock",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Fetch pages, search the web, verify sites, and search video from real devices in real locations.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

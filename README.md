@@ -98,7 +98,8 @@ This plugin bundles UpRock's hosted **MCP server** (Streamable HTTP). It connect
 - `web_research` — multi-engine, multi-region web search
 - `verify` — multi-region uptime & performance test (`sweep` is its old name and still works)
 - `video_search` — find moments in public video by meaning, with time stamps
-- `video_moment` — read what is shown and said in a stretch of one video
+- `video_read` — read a stretch of one video: timestamped transcript plus on-screen notes
+- `video_summary` — sum up one video chapter by chapter
 
 The slash commands above are thin orchestration layers over these tools.
 

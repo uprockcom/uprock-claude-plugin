@@ -8,7 +8,7 @@ The `uprock` MCP server fetches the live web from real phones and computers in 6
 - The answer depends on where the reader is (local prices, local search results): pass `country` to `crawl_fetch`, or `suggested_countries` to `web_research`.
 - You need search results from more than one engine or country: `web_research`.
 - You need to know whether a site loads, and how fast, from several regions: `verify`.
-- The answer is inside a video, not in text: `video_search`, then `video_moment` on the best hit with its `url`, `start_s` and `end_s`.
+- The answer is inside a video, not in text: `video_search`, then `video_read` on the best hit with its `url`, `t0` as `start_s` and `t1` as `end_s`. For a whole video, `video_summary`.
 
 ## How the tools fit together
 

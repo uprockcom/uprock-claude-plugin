@@ -1,6 +1,6 @@
 {
   "name": "uprock",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "UpRock: Scrape, crawl, search & sweep the web from real devices worldwide — clean, LLM-ready markdown with JS rendering & geo-targeting. Powered by a real global device network, not datacenter proxies. Includes an autonomous research agent and search over public video by moment.",
   "author": {
     "name": "UpRock",
